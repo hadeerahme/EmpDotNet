@@ -1,0 +1,167 @@
+﻿@model EmployeeSystem.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+/* --- General --- */
+body { background-color: #111; color: #fff; font-family: Arial, sans-serif; }
+h2, h4 { color: #28a745; }
+
+/* --- Sidebar --- */
+.sidebar { height: 100vh; width: 60px; position: fixed; top: 0; left: 0; background-color: #000; padding-top: 60px; transition: 0.3s; z-index: 1000; }
+.sidebar.expanded { width: 250px; }
+.sidebar a { padding: 15px; text-decoration: none; font-size: 1rem; color: #fff; display: flex; align-items: center; transition: 0.2s; border-radius: 0 15px 15px 0; white-space: nowrap; }
+.sidebar a i { font-size: 1.5rem; margin-right: 10px; color: #28a745; }
+.sidebar a span { display: none; }
+.sidebar.expanded a span { display: inline; }
+.sidebar a:hover { background-color: #28a745; color: #fff; }
+.sidebar .toggle-btn { position: absolute; top: 15px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #28a745; }
+
+/* --- Main --- */
+#main { margin-left: 60px; padding: 20px; transition: 0.3s; background-color: #111; min-height: 100vh; }
+#main.expanded { margin-left: 250px; }
+
+/* --- Cards --- */
+.card-custom { background: #1a1a1a; border: 1px solid #28a745; border-radius: 10px; padding: 15px; margin-bottom: 20px; box-shadow: 0 0 10px rgba(40, 167, 69, 0.3); }
+.table-custom { background: transparent; margin: 0; }
+.table-custom thead { background-color: #28a745; color: #fff; font-size: 0.9rem; }
+.table-custom tbody tr { border-bottom: 1px solid #333; }
+.table-custom tbody tr:hover { background-color: #222; }
+.table-custom td, .table-custom th { padding: 8px; text-align: left; font-size: 0.9rem; }
+
+/* --- Count Boxes --- */
+.count-box { background: #1a1a1a; border: 1px solid #28a745; border-radius: 10px; padding: 20px; text-align: center; color: #fff; box-shadow: 0 0 15px rgba(40, 167, 69, 0.4); margin-bottom: 20px; }
+.count-box i { font-size: 2rem; color: #28a745; margin-bottom: 10px; }
+.count-box h3 { margin: 0; font-size: 1.5rem; color: #28a745; }
+</style>
+
+<!-- Sidebar -->
+<div id="mySidebar" class="sidebar">
+    <span class="toggle-btn" onclick="toggleNav()">☰</span>
+    <a href="@Url.Action("Index", "Home")"><i class="bi bi-house"></i> <span>Home</span></a>
+    <a href="@Url.Action("Index", "Employee")"><i class="bi bi-people"></i> <span>Employees</span></a>
+    <a href="@Url.Action("Index", "Department")"><i class="bi bi-building"></i> <span>Departments</span></a>
+    <a href="@Url.Action("Index", "Jobtitle")"><i class="bi bi-briefcase"></i> <span>Job Titles</span></a>
+</div>
+
+<!-- Main Content -->
+<div id="main">
+    <h2 class="mb-4">Dashboard Overview</h2>
+
+    <!-- Count Boxes -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="count-box">
+                <i class="bi bi-people"></i>
+                <h3>@Model.EmployeesCount</h3>
+                <p>Employees</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="count-box">
+                <i class="bi bi-building"></i>
+                <h3>@Model.DepartmentsCount</h3>
+                <p>Departments</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="count-box">
+                <i class="bi bi-briefcase"></i>
+                <h3>@Model.JobTitlesCount</h3>
+                <p>Job Titles</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tables -->
+    <div class="row">
+        <!-- Employees Table -->
+        <div class="col-md-6">
+            <div class="card-custom">
+                <h4>Employees</h4>
+                <table class="table table-dark table-custom">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var emp in (Model?.Employees ?? new List<Employee>()))
+                        {
+                            <tr>
+                                <td>@emp.FullName</td>
+                                <td>@emp.Email</td>
+                                <td>@emp.Department?.DeptName</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Departments Table -->
+        <div class="col-md-6">
+            <div class="card-custom">
+                <h4>Departments</h4>
+                <table class="table table-dark table-custom">
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Employees Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var dep in (Model?.Departments ?? new List<Department>()))
+                        {
+                            <tr>
+                                <td>@dep.DeptName</td>
+                                <td>@(dep.Employees?.Count() ?? 0)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Job Titles Table -->
+        <div class="col-md-6 offset-md-3">
+            <div class="card-custom">
+                <h4>Job Titles</h4>
+                <table class="table table-dark table-custom">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Employees Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var job in (Model?.JobTitles ?? new List<Jobtitle>()))
+                        {
+                            <tr>
+                                <td>@job.Title</td>
+                                <td>@(job.Employees?.Count() ?? 0)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function toggleNav() {
+    var sidebar = document.getElementById("mySidebar");
+    var main = document.getElementById("main");
+    sidebar.classList.toggle("expanded");
+    main.classList.toggle("expanded");
+}
+</script>
+}

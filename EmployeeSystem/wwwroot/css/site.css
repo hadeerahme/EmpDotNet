@@ -1,0 +1,108 @@
+/* ================================
+   ?? Theme Settings (Dark Mode)
+================================ */
+body {
+    background-color: #000; /* ????? ????? */
+    color: #fff; /* ??????? ?????? ?????? */
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ================================
+   ?? Custom Buttons
+================================ */
+.btn-custom {
+    border: none;
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ?? ???? */
+.btn-custom-blue {
+    background: linear-gradient(45deg, #007bff, #00c6ff);
+    color: white;
+}
+
+    .btn-custom-blue:hover {
+        background: linear-gradient(45deg, #0056b3, #0096c7);
+        transform: scale(1.08);
+    }
+
+/* ?? ???? */
+.btn-custom-green {
+    background: linear-gradient(45deg, #28a745, #00ff99);
+    color: white;
+}
+
+    .btn-custom-green:hover {
+        background: linear-gradient(45deg, #1e7e34, #00cc88);
+        transform: scale(1.08);
+    }
+
+/* ?? ???? */
+.btn-custom-red {
+    background: linear-gradient(45deg, #dc3545, #ff6b6b);
+    color: white;
+}
+
+    .btn-custom-red:hover {
+        background: linear-gradient(45deg, #a71d2a, #e63946);
+        transform: scale(1.08);
+    }
+
+/* ================================
+   ?? Tables
+================================ */
+.table {
+    background-color: #111;
+    color: white;
+    border-radius: 10px;
+    border-collapse: collapse;
+}
+
+    .table th {
+        background-color: #222;
+        color: #00ff99;
+        font-weight: bold;
+    }
+
+    .table td {
+        background-color: #000;
+        color: #fff;
+    }
+
+.
+
+/* ???? ???????? */
+.table-employee {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #111; /* ??? ????? ?????? */
+    color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-employee th {
+    background-color: #222; /* ??? ???? Department */
+    color: #00ff99;
+    font-weight: bold;
+    padding: 10px;
+    text-align: center;
+}
+
+.table-employee td {
+    background-color: #000; /* ??? ??????? */
+    color: #fff;
+    padding: 8px;
+    text-align: center;
+}
+
+.table-employee tr:hover td {
+    background-color: #1a1a1a; /* ????? hover */
+}
+

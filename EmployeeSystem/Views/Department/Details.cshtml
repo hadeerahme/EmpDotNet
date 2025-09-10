@@ -1,0 +1,29 @@
+﻿@model EmployeeSystem.Models.Department
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Department Details</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<div class="d-flex justify-content-center">
+    <div class="card shadow-sm border-0" style="width: 22rem;">
+        <div class="card-body text-center">
+            <h5 class="card-title text-primary">
+                @Html.DisplayNameFor(e => e.DeptName):
+                <span class="fw-bold">@Model.DeptName</span>
+            </h5>
+            <h6 class="card-subtitle mb-3 text-muted">
+                @Html.DisplayNameFor(e => e.DeptId):
+                <span class="fw-semibold">@Model.DeptId</span>
+            </h6>
+
+            <div class="d-flex justify-content-center gap-2 mt-4">
+                <a asp-controller="Department" asp-action="Edit" asp-route-id="@Model.DeptId" class="btn btn-warning">Edit</a>
+                <a asp-controller="Department" asp-action="Index" class="btn btn-secondary">Back</a>
+            </div>
+        </div>
+    </div>
+</div>

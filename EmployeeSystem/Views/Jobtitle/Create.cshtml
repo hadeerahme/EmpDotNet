@@ -1,0 +1,27 @@
+﻿@model EmployeeSystem.Models.Jobtitle
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Add New Job Title</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<form asp-action="Create" method="post" class="text-white">
+    <div class="form-group mt-4">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control bg-dark text-white border-success" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 mt-5">
+        <input type="submit" value="Add Job Title" class="btn btn-success px-4" />
+        <a asp-controller="Jobtitle" asp-action="Index" class="btn btn-secondary px-4">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js"></script>
+}
