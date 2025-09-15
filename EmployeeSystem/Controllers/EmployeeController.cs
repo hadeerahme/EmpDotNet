@@ -13,7 +13,7 @@ namespace EmployeeSystem.Controllers
         [HttpGet]
         public IActionResult Index(string searchString, int? departmentId, int? jobTitleId, int? pageNumber)
         {
-            int pageSize = 10;
+            int pageSize = 5;
             var employees = db.Employees
                 .Include(e => e.Department)
                 .Include(e => e.Title)
@@ -83,7 +83,6 @@ namespace EmployeeSystem.Controllers
 
             if (employee != null)
             {
-                // ✅ رفع الصورة وتخزين المسار
                 if (employee.ImageFile != null)
                 {
                     string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
@@ -131,7 +130,7 @@ namespace EmployeeSystem.Controllers
 
             if (employee != null)
             {
-                // ✅ تعديل الصورة لو المستخدم رفع واحدة جديدة
+               
                 if (employee.ImageFile != null)
                 {
                     string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");

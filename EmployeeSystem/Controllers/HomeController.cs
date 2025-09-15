@@ -13,7 +13,7 @@ namespace EmployeeSystem.Controllers
 
         public IActionResult Index()
         {
-            // أول 4 عناصر للعرض في الجداول
+          
             var employees = db.Employees
                 .Include(e => e.Department)
                 .Include(e => e.Title)
@@ -23,7 +23,7 @@ namespace EmployeeSystem.Controllers
             var departments = db.Departments.Take(4).ToList();
             var jobTitles = db.Jobtitles.Take(4).ToList();
 
-            // نجمع البيانات والـ count الكلي في ViewModel
+          
             var viewModel = new DashboardViewModel
             {
                 Employees = employees,
